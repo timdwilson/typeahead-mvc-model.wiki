@@ -30,3 +30,10 @@ And this html will be generated:
 			</div>
 		</td>
 	</tr>
+
+## Can I add my own HTML attributes to the code that AutocompleteFor generates (e.g. CSS classes, event handlers etc.)?
+
+Yes, the latest version of this component includes that functionality.  Just specify the optional htmlAttributes in the additionalViewData like you normally would for an MVC component, such as EditorFor.  A code example is included in my CSHTML code above but here it is again for emphasis (note the anonymous type starting with "new { htmlAttributes ... }":
+
+    @Html.AutocompleteFor(model => model.SelectedIngredientsNames[i], model => model.SelectedIngredients[i], i,
+                                        "GetIngredients", "Recipes", false, new { htmlAttributes = new { @class = "form-control" } })
